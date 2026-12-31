@@ -6283,88 +6283,623 @@
 
     /* FOOTER */
     footer {
-      background: var(--ink);
-      color: #fff;
-      padding: 90px 56px 0;
+      background: #09090B;
+      color: #F3F2EE;
+      padding: 0;
       overflow: hidden;
-      position: relative
+      position: relative;
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      isolation: isolate
     }
 
-    .fg {
+    footer::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .28), transparent);
+      pointer-events: none;
+      z-index: 3
+    }
+
+    footer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(640px circle at var(--ft-mx, 50%) var(--ft-my, 18%), rgba(255, 255, 255, .055), transparent 60%);
+      pointer-events: none;
+      z-index: 1;
+      opacity: var(--ft-glo, 0);
+      transition: opacity .45s ease
+    }
+
+    .ft-top {
+      position: relative;
+      z-index: 2;
+      overflow: hidden
+    }
+
+    .ft-top::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, .08) 1px, transparent 1px);
+      background-size: 28px 28px;
+      -webkit-mask-image: radial-gradient(ellipse 75% 75% at 50% 15%, #000 10%, transparent 82%);
+      mask-image: radial-gradient(ellipse 75% 75% at 50% 15%, #000 10%, transparent 82%);
+      pointer-events: none
+    }
+
+    .ft-in {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 84px 56px 56px;
+      position: relative;
+      z-index: 2
+    }
+
+    .ft-hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 36px;
+      padding-bottom: 50px;
+      border-bottom: 1px solid rgba(255, 255, 255, .09)
+    }
+
+    .ft-id {
+      min-width: 0
+    }
+
+    .ft-brand {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px
+    }
+
+    .ft-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #FFFFFF, #D8D8DF);
+      color: #09090B;
       display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1fr;
-      gap: 40px
+      place-items: center;
+      font: 600 15px IT, sans-serif;
+      box-shadow: 0 8px 20px -10px rgba(255, 255, 255, .35);
+      flex: 0 0 auto
     }
 
-    .fg h6 {
-      font: 500 11px JM, monospace;
+    .ft-btxt {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: #F3F2EE;
+      letter-spacing: -.015em
+    }
+
+    .ft-btxt small {
+      display: block;
+      font: 400 10.5px JM, monospace;
+      color: rgba(243, 242, 238, .48);
       letter-spacing: .06em;
       text-transform: uppercase;
-      color: #777;
-      margin-bottom: 16px
+      margin-top: 2px
     }
 
-    .fg a {
-      display: block;
-      font-size: 15px;
-      color: #ddd;
-      padding: 4px 0;
-      transition: color .25s, transform .25s
+    .ft-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(61, 220, 132, .08);
+      border: 1px solid rgba(61, 220, 132, .24);
+      font: 500 10.5px JM, monospace;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: #8CF0B5;
+      margin-left: 6px
     }
 
-    .fg a:hover {
-      color: #fff;
-      transform: translateX(4px)
+    .ft-status i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #3DDC84;
+      box-shadow: 0 0 0 3px rgba(61, 220, 132, .22);
+      animation: ftPulse 2.4s ease-in-out infinite
+    }
+
+    @keyframes ftPulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        box-shadow: 0 0 0 3px rgba(61, 220, 132, .24)
+      }
+
+      50% {
+        opacity: .7;
+        box-shadow: 0 0 0 7px rgba(61, 220, 132, .04)
+      }
     }
 
     .fm {
       font-weight: 500;
-      font-size: clamp(26px, 2.6vw, 40px);
-      letter-spacing: -.04em;
+      font-size: clamp(24px, 2.8vw, 44px);
+      letter-spacing: -.042em;
+      line-height: 1.08;
+      color: #F3F2EE
+    }
+
+    .fm-link {
+      position: relative;
+      display: inline-flex;
+      align-items: baseline;
+      gap: .28em;
+      color: #F3F2EE;
+      padding-bottom: 5px;
+      transition: color .25s ease;
+      overflow-wrap: anywhere
+    }
+
+    .fm-link::before,
+    .fm-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px
+    }
+
+    .fm-link::before {
+      background: rgba(243, 242, 238, .18)
+    }
+
+    .fm-link::after {
+      background: #fff;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .35s cubic-bezier(.22, 1, .36, 1)
+    }
+
+    .fm-link em {
+      font-style: normal;
+      font-size: .58em;
+      color: rgba(243, 242, 238, .48);
+      transition: transform .3s cubic-bezier(.22, 1, .36, 1), color .25s
+    }
+
+    .fm-link:hover {
+      color: #fff
+    }
+
+    .fm-link:hover::after {
+      transform: scaleX(1)
+    }
+
+    .fm-link:hover em {
+      color: #fff;
+      transform: translate(3px, -3px)
+    }
+
+    .fm-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      font: 400 12px JM, monospace;
+      color: rgba(243, 242, 238, .54);
+      letter-spacing: .02em;
+      margin-top: 16px
+    }
+
+    .fm-meta .clk-ist {
+      color: rgba(243, 242, 238, .92);
+      font-variant-numeric: tabular-nums
+    }
+
+    .fm-sep {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: rgba(243, 242, 238, .25)
+    }
+
+    .ft-hrs {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: rgba(243, 242, 238, .72)
+    }
+
+    .ft-hrs i {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #8B8B95
+    }
+
+    .ft-hrs.on i {
+      background: #3DDC84;
+      box-shadow: 0 0 0 3px rgba(61, 220, 132, .16)
+    }
+
+    .ft-act {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex: 0 0 auto
+    }
+
+    .ft-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, .15);
+      background: rgba(255, 255, 255, .04);
+      color: #F3F2EE;
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: -.01em;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background .25s, border-color .25s, color .25s, transform .25s, box-shadow .25s
+    }
+
+    .ft-btn:hover {
+      background: rgba(255, 255, 255, .1);
+      border-color: rgba(255, 255, 255, .36);
+      transform: translateY(-2px)
+    }
+
+    .ft-btn.pri {
+      background: #F3F2EE;
+      border-color: #F3F2EE;
+      color: #09090B;
+      box-shadow: 0 10px 26px -14px rgba(255, 255, 255, .5)
+    }
+
+    .ft-btn.pri:hover {
+      background: #fff;
+      border-color: #fff;
+      box-shadow: 0 14px 32px -12px rgba(255, 255, 255, .6)
+    }
+
+    .ft-btn.ok {
+      border-color: rgba(61, 220, 132, .5);
+      background: rgba(61, 220, 132, .12);
+      color: #8CF0B5
+    }
+
+    .fg {
+      display: grid;
+      grid-template-columns: 1.5fr 1.2fr .85fr .95fr;
+      gap: 44px;
+      padding-top: 46px
+    }
+
+    .fg h6 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font: 500 10.5px JM, monospace;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(243, 242, 238, .44);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, .08)
+    }
+
+    .fg h6 b {
+      font-weight: 400;
+      color: rgba(243, 242, 238, .3);
+      letter-spacing: .04em
+    }
+
+    .ft-about p {
+      font-size: 14.5px;
+      line-height: 1.68;
+      color: rgba(243, 242, 238, .62);
+      max-width: 390px
+    }
+
+    .ft-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+      max-width: 390px;
+      padding: 14px 0;
+      border-top: 1px solid rgba(255, 255, 255, .07);
+      border-bottom: 1px solid rgba(255, 255, 255, .07)
+    }
+
+    .ft-stats div strong {
+      display: block;
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: -.03em;
+      color: #F3F2EE;
       line-height: 1.1
     }
 
-    .fm small {
+    .ft-stats div span {
       display: block;
+      font: 400 10px JM, monospace;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: rgba(243, 242, 238, .42);
+      margin-top: 4px
+    }
+
+    .ft-stack {
+      display: grid;
+      grid-template-columns: repeat(4, max-content);
+      gap: 7px;
+      margin-top: 18px
+    }
+
+    .ft-stack span {
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, .09);
+      background: rgba(255, 255, 255, .025);
+      font: 400 11px JM, monospace;
+      letter-spacing: .02em;
+      color: rgba(243, 242, 238, .72);
+      text-align: center;
+      transition: border-color .25s, color .25s, background .25s
+    }
+
+    .ft-stack span:hover {
+      border-color: rgba(255, 255, 255, .24);
+      background: rgba(255, 255, 255, .06);
+      color: #fff
+    }
+
+    .fg-list {
+      display: flex;
+      flex-direction: column
+    }
+
+    .fg-list a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
       font-size: 14px;
-      color: #888;
+      color: rgba(243, 242, 238, .78);
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .055);
+      text-align: left;
+      transition: color .22s ease, border-color .22s ease, opacity .22s ease, padding-left .22s ease
+    }
+
+    .fg-list a:last-child {
+      border-bottom: 0
+    }
+
+    .fg-lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0
+    }
+
+    .ft-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+      background: #3DDC84;
+      box-shadow: 0 0 0 2px rgba(61, 220, 132, .16)
+    }
+
+    .ft-dot.off {
+      background: transparent;
+      border: 1px solid rgba(243, 242, 238, .34);
+      box-shadow: none
+    }
+
+    .fg-ar {
+      font: 400 12px JM, monospace;
+      color: rgba(243, 242, 238, .36);
+      flex: 0 0 auto;
+      transition: transform .25s cubic-bezier(.22, 1, .36, 1), color .22s ease
+    }
+
+    .fg-list:hover a:not(:hover) {
+      opacity: .42
+    }
+
+    .fg-list a:hover {
+      color: #fff;
+      border-color: rgba(255, 255, 255, .2);
+      padding-left: 4px
+    }
+
+    .fg-list a:hover .fg-ar {
+      color: #fff;
+      transform: translate(2px, -2px)
+    }
+
+    footer a:focus-visible,
+    footer button:focus-visible {
+      outline: 2px solid rgba(255, 255, 255, .75);
+      outline-offset: 3px;
+      border-radius: 4px
+    }
+
+    /* Full-bleed outlined marquee strip (never pauses on hover) */
+    .ft-marq {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: #070709;
+      border-top: 1px solid rgba(255, 255, 255, .07);
+      border-bottom: 1px solid rgba(255, 255, 255, .14);
+      padding: clamp(22px, 2.5vw, 34px) 0;
+      user-select: none;
+      z-index: 2;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent)
+    }
+
+    .ft-marq-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      animation: ftMarq 32s linear infinite
+    }
+
+    .ft-marq-grp {
+      display: flex;
+      align-items: center;
+      flex: 0 0 auto
+    }
+
+    .ft-marq-item {
+      font-family: AN, sans-serif;
       font-weight: 400;
-      letter-spacing: -.01em;
-      margin-top: 14px
+      font-size: clamp(40px, 5.1vw, 82px);
+      line-height: 1;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: transparent;
+      -webkit-text-stroke: 1.25px rgba(255, 255, 255, .86);
+      paint-order: stroke fill;
+      padding: 0 clamp(20px, 2.4vw, 38px);
+      transition: -webkit-text-stroke-color .3s
+    }
+
+    .ft-marq:hover .ft-marq-item {
+      -webkit-text-stroke-color: rgba(255, 255, 255, .98)
+    }
+
+    .ft-star {
+      width: clamp(26px, 3.2vw, 48px);
+      height: clamp(26px, 3.2vw, 48px);
+      flex: 0 0 auto;
+      display: block;
+      color: rgba(255, 255, 255, .86)
+    }
+
+    @keyframes ftMarq {
+      from {
+        transform: translate3d(0, 0, 0)
+      }
+
+      to {
+        transform: translate3d(-50%, 0, 0)
+      }
+    }
+
+    /* Giant edge-to-edge outlined bottom wordmark */
+    .fbig-wrap {
+      background: #121214;
+      padding: clamp(18px, 2.3vw, 32px) clamp(14px, 2vw, 30px) clamp(10px, 1.3vw, 18px);
+      overflow: hidden;
+      position: relative;
+      z-index: 2
     }
 
     .fbig {
       display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      margin-top: 70px;
-      height: clamp(140px, 20vw, 320px);
-      user-select: none
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      margin: 0 auto;
+      line-height: .96;
+      white-space: nowrap;
+      user-select: none;
+      will-change: transform, opacity;
+      transition: opacity .25s linear
     }
 
     .fbig span {
-      display: block;
-      font-weight: 600;
-      font-size: clamp(90px, 16.5vw, 280px);
-      line-height: .72;
-      letter-spacing: -.06em;
-      transform-origin: bottom;
+      display: inline-block;
+      font-family: AN, sans-serif;
+      font-weight: 400;
+      font-size: var(--fbig-fs, clamp(48px, 14vw, 260px));
+      line-height: .96;
+      letter-spacing: .018em;
+      text-transform: uppercase;
+      color: transparent;
+      -webkit-text-stroke: 1.35px rgba(255, 255, 255, var(--fbig-st, .30));
+      paint-order: stroke fill;
+      transition: -webkit-text-stroke-color .35s ease;
       will-change: transform
     }
 
-    .fbt {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      border-top: 1px solid #262626;
-      padding: 20px 0 26px;
-      margin-top: 22px;
-      font-size: 12.5px;
-      color: #777
+    .fbig-wrap:hover .fbig span {
+      -webkit-text-stroke-color: rgba(255, 255, 255, .52)
     }
 
-    .fbt a:hover {
-      color: #fff
+    .fbt-wrap {
+      background: #121214;
+      position: relative;
+      z-index: 2
+    }
+
+    .fbt {
+      max-width: 1520px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      padding: 18px 56px 26px;
+      font: 400 11.5px JM, monospace;
+      letter-spacing: .03em;
+      color: rgba(243, 242, 238, .46)
+    }
+
+    .ft-btt {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, .12);
+      background: rgba(255, 255, 255, .03);
+      color: rgba(243, 242, 238, .82);
+      transition: color .25s, border-color .25s, background .25s, transform .25s
+    }
+
+    .ft-btt em {
+      font-style: normal;
+      transition: transform .25s cubic-bezier(.22, 1, .36, 1)
+    }
+
+    .ft-btt:hover {
+      color: #fff;
+      border-color: rgba(255, 255, 255, .32);
+      background: rgba(255, 255, 255, .08);
+      transform: translateY(-2px)
+    }
+
+    .ft-btt:hover em {
+      transform: translateY(-2px)
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .ft-marq-track,
+      .ft-status i {
+        animation: none !important
+      }
     }
 
     @media (max-width:900px) {
@@ -6753,31 +7288,87 @@
         top: calc(13% + 190px)
       }
 
-      .fbig span {
-        font-size: 16.5vw
-      }
-
-      .fbig {
-        height: 28vw;
-        margin-top: 50px
-      }
-
       footer {
-        padding: 70px 20px 0
+        padding: 0
+      }
+
+      .ft-in {
+        padding: 58px 20px 42px
+      }
+
+      .ft-hero {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+        padding-bottom: 34px
+      }
+
+      .ft-status {
+        margin-left: 0
+      }
+
+      .ft-act {
+        width: 100%
+      }
+
+      .ft-btn {
+        flex: 1 1 auto;
+        padding: 11px 15px;
+        font-size: 13px
       }
 
       .fg {
         grid-template-columns: 1fr 1fr;
-        gap: 30px
+        gap: 30px 22px;
+        padding-top: 34px
       }
 
       .fg>div:first-child {
         grid-column: 1/3
       }
 
+      .ft-stack {
+        display: flex;
+        flex-wrap: wrap
+      }
+
+      .ft-stats {
+        max-width: none
+      }
+
+      .fg-list:hover a:not(:hover) {
+        opacity: 1
+      }
+
+      .ft-marq {
+        padding: 16px 0
+      }
+
+      .ft-marq-item {
+        font-size: clamp(32px, 9.2vw, 48px);
+        -webkit-text-stroke-width: 1px;
+        padding: 0 14px
+      }
+
+      .ft-star {
+        width: 24px;
+        height: 24px
+      }
+
+      .fbig-wrap {
+        padding: 14px 10px 8px
+      }
+
+      .fbig span {
+        font-size: var(--fbig-fs, 14vw);
+        -webkit-text-stroke-width: 1px
+      }
+
       .fbt {
         flex-direction: column;
-        gap: 6px
+        align-items: flex-start;
+        padding: 18px 20px 24px;
+        gap: 8px
       }
     }
 
@@ -9016,27 +9607,44 @@
       color: rgba(243, 242, 238, .75)
     }
 
-    html[data-theme="dark"] footer .fbig span {
+    html[data-theme="dark"] footer a:hover,
+    html[data-theme="dark"] footer .ft-res:hover {
+      color: #fff
+    }
+
+    html[data-theme="dark"] footer .fm-link {
       color: #F3F2EE
+    }
+
+    html[data-theme="dark"] footer .ft-btn.pri {
+      color: #0A0A0C
+    }
+
+    html[data-theme="dark"] footer .ft-marq {
+      background: #060608
+    }
+
+    html[data-theme="dark"] footer .fbig-wrap,
+    html[data-theme="dark"] footer .fbt-wrap {
+      background: #121214
+    }
+
+    html[data-theme="dark"] footer .fbig span {
+      color: transparent;
+      -webkit-text-stroke-color: rgba(255, 255, 255, var(--fbig-st, .30))
+    }
+
+    html[data-theme="dark"] footer .fbig-wrap:hover .fbig span {
+      -webkit-text-stroke-color: rgba(255, 255, 255, .52)
     }
 
     /* ===== INTERACTIVE RESUME MODAL & PRINT PDF ===== */
     footer .ft-res {
-      display: block;
       background: none;
       border: 0;
-      padding: 0;
       margin: 0;
       font: inherit;
-      color: inherit;
-      text-align: left;
-      cursor: pointer;
-      opacity: .78;
-      transition: opacity .25s
-    }
-
-    footer .ft-res:hover {
-      opacity: 1
+      cursor: pointer
     }
 
     .bs-rm {
@@ -9535,36 +10143,178 @@
   <div class="mob" id="mct"></div>
 
   <footer>
-    <div class="fg">
-      <div>
-        <div class="fm">bhumeshsuthar53@gmail.com<small>Vadodara, Gujarat, India · <span id="clk"
-              class="clk-ist"></span> IST</small>
+    <div class="ft-top">
+      <div class="ft-in">
+        <div class="ft-hero">
+          <div class="ft-id">
+            <div class="ft-brand">
+              <span class="ft-mark" aria-hidden="true">B</span>
+              <div class="ft-btxt">Bhumesh Suthar<small>Full Stack Developer · Vadodara</small></div>
+              <span class="ft-status"><i></i>Open to roles</span>
+            </div>
+            <div class="fm">
+              <a class="fm-link" href="mailto:bhumeshsuthar53@gmail.com">bhumeshsuthar53@gmail.com<em
+                  aria-hidden="true">↗</em></a>
+              <div class="fm-meta">
+                <span>Vadodara, Gujarat, India</span>
+                <span class="fm-sep" aria-hidden="true"></span>
+                <span><span id="clk" class="clk-ist"></span> IST</span>
+                <span class="fm-sep" aria-hidden="true"></span>
+                <span id="ft-hrs" class="ft-hrs"><i></i>Available · IST</span>
+              </div>
+            </div>
+          </div>
+          <div class="ft-act">
+            <a class="ft-btn pri" href="mailto:bhumeshsuthar53@gmail.com">Start a conversation ↗</a>
+            <button type="button" class="ft-btn" data-copy-email="bhumeshsuthar53@gmail.com">Copy email</button>
+            <button type="button" class="ft-btn" data-open-resume>View resume ↗</button>
+          </div>
+        </div>
+        <div class="fg">
+          <div class="ft-about">
+            <h6><span>01 / Profile</span><b>Full Stack</b></h6>
+            <p>Building responsive websites, full-stack web applications, REST APIs, and databases with clean
+              architecture, thoughtful UI craft, and reliable delivery.</p>
+            <div class="ft-stats" aria-label="Highlights">
+              <div><strong>05</strong><span>Live sites</span></div>
+              <div><strong>07</strong><span>Projects</span></div>
+              <div><strong>01</strong><span>Research</span></div>
+            </div>
+            <div class="ft-stack" aria-label="Core stack">
+              <span>React</span><span>Next.js</span><span>TypeScript</span><span>Tailwind</span><span>Python</span><span>Django</span><span>PostgreSQL</span><span>REST
+                APIs</span>
+            </div>
+          </div>
+          <div>
+            <h6><span>02 / Work</span><b>07</b></h6>
+            <div class="fg-list">
+              <a href="https://evol-group-demo.royal-limit-183a.workers.dev/" target="_blank"
+                rel="noopener noreferrer"><span class="fg-lbl"><i class="ft-dot" aria-hidden="true"></i>Evol Group –
+                  V1</span><span class="fg-ar" aria-hidden="true">↗</span></a>
+              <a href="https://evol-group.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="fg-lbl"><i
+                    class="ft-dot" aria-hidden="true"></i>Evol Group – V2</span><span class="fg-ar"
+                  aria-hidden="true">↗</span></a>
+              <a href="https://evolide.ai/" target="_blank" rel="noopener noreferrer"><span class="fg-lbl"><i
+                    class="ft-dot" aria-hidden="true"></i>EvolIDE Website</span><span class="fg-ar"
+                  aria-hidden="true">↗</span></a>
+              <a href="https://harbourstonecyber.com.au/" target="_blank" rel="noopener noreferrer"><span
+                  class="fg-lbl"><i class="ft-dot" aria-hidden="true"></i>Harbour Stone Cyber</span><span class="fg-ar"
+                  aria-hidden="true">↗</span></a>
+              <a href="https://northridgesystems.com.au/" target="_blank" rel="noopener noreferrer"><span
+                  class="fg-lbl"><i class="ft-dot" aria-hidden="true"></i>North Ridge Systems</span><span class="fg-ar"
+                  aria-hidden="true">↗</span></a>
+              <a href="#work"><span class="fg-lbl"><i class="ft-dot off" aria-hidden="true"></i>Cost Estimation &amp;
+                  Billing</span><span class="fg-ar" aria-hidden="true">→</span></a>
+              <a href="#work"><span class="fg-lbl"><i class="ft-dot off" aria-hidden="true"></i>AI Energy
+                  Forecasting</span><span class="fg-ar" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <div>
+            <h6><span>03 / Navigate</span><b>05</b></h6>
+            <div class="fg-list">
+              <a href="#about"><span class="fg-lbl">About</span><span class="fg-ar" aria-hidden="true">→</span></a>
+              <a href="#work"><span class="fg-lbl">Works</span><span class="fg-ar" aria-hidden="true">→</span></a>
+              <a href="#idea"><span class="fg-lbl">Experience</span><span class="fg-ar" aria-hidden="true">→</span></a>
+              <a href="#msk" class="ft-sk"><span class="fg-lbl">Skills</span><span class="fg-ar"
+                  aria-hidden="true">→</span></a>
+              <a href="#contact"><span class="fg-lbl">Contact</span><span class="fg-ar" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <div>
+            <h6><span>04 / Connect</span><b>04</b></h6>
+            <div class="fg-list">
+              <a href="https://www.linkedin.com/in/bhumesh-suthar/" target="_blank" rel="noopener noreferrer"><span
+                  class="fg-lbl">LinkedIn</span><span class="fg-ar" aria-hidden="true">↗</span></a>
+              <a href="https://github.com/Bhumesh-suthar" target="_blank" rel="noopener noreferrer"><span
+                  class="fg-lbl">GitHub</span><span class="fg-ar" aria-hidden="true">↗</span></a>
+              <a href="tel:+918952961621"><span class="fg-lbl">+91 89529 61621</span><span class="fg-ar"
+                  aria-hidden="true">↗</span></a>
+              <a href="#contact"><span class="fg-lbl">Send a message</span><span class="fg-ar"
+                  aria-hidden="true">→</span></a>
+            </div>
+          </div>
         </div>
       </div>
-      <div>
-        <h6>Work</h6><a href="https://evol-group-demo.royal-limit-183a.workers.dev/" target="_blank"
-          rel="noopener noreferrer">Evol Group – V1 ↗</a><a href="https://evol-group.vercel.app/" target="_blank"
-          rel="noopener noreferrer">Evol Group – V2 ↗</a><a href="https://evolide.ai/" target="_blank"
-          rel="noopener noreferrer">EvolIDE Website ↗</a><a href="https://harbourstonecyber.com.au/" target="_blank"
-          rel="noopener noreferrer">Harbour Stone Cyber ↗</a><a href="https://northridgesystems.com.au/" target="_blank"
-          rel="noopener noreferrer">North Ridge Systems ↗</a><a href="#work">Cost Estimation &amp; Billing App</a><a
-          href="#work">AI Energy Forecasting</a>
-      </div>
-      <div>
-        <h6>Navigate</h6><a href="#about">About</a><a href="#work">Works</a><a href="#idea">Experience</a><a href="#msk"
-          class="ft-sk">Skills</a><a href="#contact">Contact</a>
-      </div>
-      <div>
-        <h6>Elsewhere &amp; Contact</h6><a href="https://www.linkedin.com/in/bhumesh-suthar/" target="_blank"
-          rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/Bhumesh-suthar" target="_blank"
-          rel="noopener noreferrer">GitHub ↗</a><button type="button" class="ft-res" data-open-resume>View resume
-          ↗</button><a href="mailto:bhumeshsuthar53@gmail.com">Email</a><a href="tel:+918952961621">+91 89529
-          61621</a><a href="#home">Back to top ↑</a>
+    </div>
+
+    <div class="ft-marq" aria-label="Bhumesh Suthar — Full Stack Developer">
+      <div class="ft-marq-track">
+        <div class="ft-marq-grp">
+          <span class="ft-marq-item">BHUMESH SUTHAR</span>
+          <svg class="ft-star" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M20 2 C22.5 13 27 17.5 38 20 C27 22.5 22.5 27 20 38 C17.5 27 13 22.5 2 20 C13 17.5 17.5 13 20 2 Z"
+              stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" />
+          </svg>
+          <span class="ft-marq-item">FULL STACK DEVELOPER</span>
+          <svg class="ft-star" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M20 2 C22.5 13 27 17.5 38 20 C27 22.5 22.5 27 20 38 C17.5 27 13 22.5 2 20 C13 17.5 17.5 13 20 2 Z"
+              stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" />
+          </svg>
+          <span class="ft-marq-item">LET’S BUILD SOMETHING USEFUL</span>
+          <svg class="ft-star" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M20 2 C22.5 13 27 17.5 38 20 C27 22.5 22.5 27 20 38 C17.5 27 13 22.5 2 20 C13 17.5 17.5 13 20 2 Z"
+              stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" />
+          </svg>
+          <span class="ft-marq-item">BHUMESH SUTHAR</span>
+          <svg class="ft-star" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M20 2 C22.5 13 27 17.5 38 20 C27 22.5 22.5 27 20 38 C17.5 27 13 22.5 2 20 C13 17.5 17.5 13 20 2 Z"
+              stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" />
+          </svg>
+          <span class="ft-marq-item">FULL STACK DEVELOPER</span>
+          <svg class="ft-star" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M20 2 C22.5 13 27 17.5 38 20 C27 22.5 22.5 27 20 38 C17.5 27 13 22.5 2 20 C13 17.5 17.5 13 20 2 Z"
+              stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" />
+          </svg>
+          <span class="ft-marq-item">LET’S BUILD SOMETHING USEFUL</span>
+          <svg class="ft-star" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M20 2 C22.5 13 27 17.5 38 20 C27 22.5 22.5 27 20 38 C17.5 27 13 22.5 2 20 C13 17.5 17.5 13 20 2 Z"
+              stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="ft-marq-grp" aria-hidden="true">
+          <span class="ft-marq-item">BHUMESH SUTHAR</span>
+          <svg class="ft-star" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M20 2 C22.5 13 27 17.5 38 20 C27 22.5 22.5 27 20 38 C17.5 27 13 22.5 2 20 C13 17.5 17.5 13 20 2 Z"
+              stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" />
+          </svg>
+          <span class="ft-marq-item">FULL STACK DEVELOPER</span>
+          <svg class="ft-star" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M20 2 C22.5 13 27 17.5 38 20 C27 22.5 22.5 27 20 38 C17.5 27 13 22.5 2 20 C13 17.5 17.5 13 20 2 Z"
+              stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" />
+          </svg>
+          <span class="ft-marq-item">LET’S BUILD SOMETHING USEFUL</span>
+          <svg class="ft-star" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M20 2 C22.5 13 27 17.5 38 20 C27 22.5 22.5 27 20 38 C17.5 27 13 22.5 2 20 C13 17.5 17.5 13 20 2 Z"
+              stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" />
+          </svg>
+          <span class="ft-marq-item">BHUMESH SUTHAR</span>
+          <svg class="ft-star" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M20 2 C22.5 13 27 17.5 38 20 C27 22.5 22.5 27 20 38 C17.5 27 13 22.5 2 20 C13 17.5 17.5 13 20 2 Z"
+              stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" />
+          </svg>
+          <span class="ft-marq-item">FULL STACK DEVELOPER</span>
+          <svg class="ft-star" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M20 2 C22.5 13 27 17.5 38 20 C27 22.5 22.5 27 20 38 C17.5 27 13 22.5 2 20 C13 17.5 17.5 13 20 2 Z"
+              stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" />
+          </svg>
+          <span class="ft-marq-item">LET’S BUILD SOMETHING USEFUL</span>
+          <svg class="ft-star" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M20 2 C22.5 13 27 17.5 38 20 C27 22.5 22.5 27 20 38 C17.5 27 13 22.5 2 20 C13 17.5 17.5 13 20 2 Z"
+              stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" />
+          </svg>
+        </div>
       </div>
     </div>
-    <div class="fbig" id="fbig"></div>
-    <div class="fbt"><span>© Bhumesh Suthar. Built with care.</span><span>Let’s build something useful · Full Stack
-        Developer</span></div>
+
+    <div class="fbig-wrap">
+      <div class="fbig" id="fbig" aria-label="Bhumesh Suthar"></div>
+    </div>
+
+    <div class="fbt-wrap">
+      <div class="fbt"><span>© <span id="ft-yr">2026</span> Bhumesh Suthar · Built with care</span><span>Full Stack
+          Developer · Vadodara, India</span><a class="ft-btt" href="#home">Back to top <em aria-hidden="true">↑</em></a>
+      </div>
+    </div>
   </footer>
 
   <!-- Interactive Print-Ready Resume Modal -->
@@ -10185,11 +10935,59 @@
       };
     })();
 
-    /* ---------------- FOOTER (stretching letters) ---------------- */
+    /* ---------------- FOOTER (outlined wordmark, spotlight, live IST status) ---------------- */
     (() => {
-      const f = $('#fbig'), L = 'BHUMESH SUTHAR'.split(''); f.innerHTML = L.map(c => c === ' ' ? '<span style="width:3vw"></span>' : `<span>${c}</span>`).join(''); const sp = $$('span', f).filter(s => s.textContent); const amp = [1.6, .6, 2.1, .8, 1.5, 1.8, .7, 1.4, 2.0, .9, 1.3, 1.7, .6];
-      S.foot = () => { const r = f.getBoundingClientRect(); const q = cl(1 - (r.bottom - innerHeight + 40) / (innerHeight * .75)); sp.forEach((s, i) => { const k = lerp(.18, 1, eo(q)) + amp[i % amp.length] * Math.sin(q * Math.PI) * .55; s.style.transform = `scaleY(${k.toFixed(3)})` }) };
-      const clks = $$('.clk-ist'); const tick = () => { const now = new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit' }); clks.forEach(c => c.textContent = now) }; tick(); setInterval(tick, 30000);
+      const ftr = document.querySelector('footer'), f = $('#fbig'), wrap = f ? f.parentElement : null;
+      const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (ftr && !rm) {
+        ftr.addEventListener('pointermove', e => {
+          const r = ftr.getBoundingClientRect();
+          ftr.style.setProperty('--ft-mx', (e.clientX - r.left).toFixed(0) + 'px');
+          ftr.style.setProperty('--ft-my', (e.clientY - r.top).toFixed(0) + 'px');
+          ftr.style.setProperty('--ft-glo', '1');
+        }, { passive: true });
+        ftr.addEventListener('pointerleave', () => ftr.style.setProperty('--ft-glo', '0'), { passive: true });
+      }
+      if (f && wrap) {
+        f.innerHTML = '<span aria-hidden="true">BHUMESH SUTHAR</span>';
+        const fitWord = () => {
+          const probe = 100;
+          f.style.width = 'max-content';
+          f.style.setProperty('--fbig-fs', probe + 'px');
+          const cs = getComputedStyle(wrap);
+          const avail = Math.max(200, wrap.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
+          const nat = f.getBoundingClientRect().width || 1;
+          f.style.width = '';
+          const fs = Math.min(340, Math.max(36, probe * (avail / nat) * .985));
+          f.style.setProperty('--fbig-fs', fs.toFixed(2) + 'px');
+        };
+        fitWord();
+        addEventListener('resize', fitWord, { passive: true });
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitWord);
+        S.foot = () => {
+          if (rm) { f.style.transform = 'none'; f.style.setProperty('--fbig-st', '.30'); return }
+          const r = wrap.getBoundingClientRect();
+          const q = cl(1 - (r.top - innerHeight * .95) / (innerHeight * .55));
+          const e = eo(q);
+          f.style.transform = `translate3d(0,${((1 - e) * 20).toFixed(1)}px,0)`;
+          f.style.setProperty('--fbig-st', lerp(.18, .32, e).toFixed(3));
+        };
+      }
+      const yr = $('#ft-yr'); if (yr) yr.textContent = new Date().getFullYear();
+      const clks = $$('.clk-ist'), hrs = $('#ft-hrs');
+      const tick = () => {
+        const d = new Date();
+        const now = d.toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit' });
+        clks.forEach(c => c.textContent = now);
+        if (hrs) {
+          const h = parseInt(d.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', hour12: false }), 10);
+          const day = d.toLocaleString('en-US', { timeZone: 'Asia/Kolkata', weekday: 'short' });
+          const online = day !== 'Sun' && h >= 9 && h < 20;
+          hrs.classList.toggle('on', online);
+          hrs.innerHTML = `<i></i>${online ? 'Online hours · replies fast' : 'Off hours · replies next day'}`;
+        }
+      };
+      tick(); setInterval(tick, 30000);
     })();
 
     /* ---------------- loop ---------------- */
